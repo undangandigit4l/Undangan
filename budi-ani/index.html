@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan — Budi & Ani</title>
+<meta property="og:title" content="💍 Undangan Pernikahan Budi & Ani">
+<meta property="og:description" content="Kami mengundang Anda untuk hadir di hari bahagia kami. Ketuk untuk membuka undangan.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
+<meta name="theme-color" content="#1e352f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fdfbf7;
+    --dark: #1e352f;
+    --dark-soft: #2c4a42;
+    --gold: #c5a059;
+    --gold-light: #e3c98f;
+    --text: #3a3a3a;
+    --muted: #7a7a7a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  body.locked { overflow: hidden; }
+  h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* COVER */
+  #cover {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background:
+      linear-gradient(rgba(15, 28, 24, 0.72), rgba(15, 28, 24, 0.78)),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    color: var(--white);
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+  }
+
+  #cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .cover-sub {
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+
+  .cover-names {
+    font-size: 3rem;
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .cover-amp {
+    display: block;
+    font-size: 2rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin: 4px 0;
+  }
+
+  .cover-date {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    color: #ece7dc;
+    margin: 18px 0 28px;
+  }
+
+  .cover-to { font-size: 0.8rem; color: #dcd6c8; margin-bottom: 6px; }
+
+  .cover-guest {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+  }
+
+  .btn-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), #a8843f);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(197, 160, 89, 0.45);
+    animation: pulseBtn 2.2s infinite;
+  }
+
+  @keyframes pulseBtn {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(197,160,89,0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(197,160,89,0.7); }
+  }
+
+  /* PETAL */
+  .petal {
+    position: fixed;
+    top: -30px;
+    z-index: 50;
+    pointer-events: none;
+    user-select: none;
+    animation: fall linear forwards;
+    opacity: 0.85;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); }
+    100% { transform: translateY(110vh) translateX(50px) rotate(360deg); }
+  }
+
+  /* UMUM */
+  section {
+    padding: 70px 22px;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 14px auto 30px;
+    border-radius: 2px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-soft) 100%);
+    color: #f3efe6;
+    max-width: none;
+    padding: 80px 22px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(227, 201, 143, 0.35);
+    pointer-events: none;
+  }
+
+  .hero .arabic { font-size: 1.25rem; color: var(--gold-light); margin-bottom: 10px; }
+
+  .hero .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    max-width: 520px;
+    margin: 0 auto 14px;
+    color: #e9e3d5;
+  }
+
+  .hero .source { font-size: 0.78rem; letter-spacing: 2px; color: var(--gold); }
+
+  /* MEMPELAI */
+  .couple-wrap { display: grid; gap: 34px; }
+  .person { display: flex; flex-direction: column; align-items: center; }
+
+  .photo-frame {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--gold), #efe3c6);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    margin-bottom: 16px;
+  }
+
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .person-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .person-role {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .person-parents { font-size: 0.86rem; color: var(--muted); max-width: 300px; }
+
+  .and-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  /* COUNTDOWN */
+  .countdown-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .cd-item {
+    background: var(--white);
+    border: 1px solid #eee4cf;
+    border-radius: 14px;
+    padding: 16px 6px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+  }
+
+  .cd-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .cd-label {
+    font-size: 0.62rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ACARA */
+  .event-grid { display: grid; gap: 22px; }
+
+  .event-card {
+    background: var(--white);
+    border: 1px solid #efe5d2;
+    border-radius: 20px;
+    padding: 30px 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  .event-type {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .event-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .event-time { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+  .event-place { font-size: 0.92rem; color: var(--text); margin-bottom: 18px; }
+
+  .btn-map {
+    display: inline-block;
+    background: var(--dark);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.25s;
+  }
+  .btn-map:hover { background: var(--gold); }
+
+  /* LOVE STORY */
+  .story-list {
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto;
+    border-left: 2px solid #eadfc8;
+    padding-left: 24px;
+    display: grid;
+    gap: 26px;
+  }
+
+  .story-item { position: relative; }
+
+  .story-item::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px #f6eedb;
+  }
+
+  .story-date {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .story-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .story-desc { font-size: 0.88rem; color: var(--muted); }
+
+  /* GALERI */
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.4s ease;
+  }
+
+  .gallery img:hover { transform: scale(1.04); }
+
+  /* AMPLOP */
+  .gift-box {
+    background: linear-gradient(160deg, var(--dark), var(--dark-soft));
+    color: #f3efe6;
+    border-radius: 22px;
+    padding: 34px 22px;
+    box-shadow: 0 15px 40px rgba(30, 53, 47, 0.25);
+  }
+
+  .gift-box p { font-size: 0.88rem; color: #d8d2c4; margin-bottom: 20px; }
+
+  .bank-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(227,201,143,0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .bank-name {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+
+  .bank-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .bank-owner { font-size: 0.8rem; color: #cfc8b8; margin-bottom: 12px; }
+
+  .btn-copy {
+    background: var(--gold);
+    border: none;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
+
+  /* RSVP */
+  .rsvp-form {
+    display: grid;
+    gap: 12px;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .rsvp-form input,
+  .rsvp-form select,
+  .rsvp-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid #e4dac6;
+    background: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    outline: none;
+  }
+
+  .rsvp-form textarea { resize: vertical; min-height: 90px; }
+
+  .rsvp-form input:focus,
+  .rsvp-form select:focus,
+  .rsvp-form textarea:focus { border-color: var(--gold); }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold), #a8843f);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(197,160,89,0.35);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: #d8d2c4;
+    text-align: center;
+    padding: 50px 22px 60px;
+    font-size: 0.82rem;
+  }
+
+  footer .f-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  footer .f-thanks { max-width: 420px; margin: 0 auto 18px; color: #bdb6a6; }
+
+  /* MUSIC BTN */
+  #musicBtn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 900;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--dark);
+    color: var(--gold-light);
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #musicBtn.show { display: flex; }
+  #musicBtn.spin { animation: spinDisc 4s linear infinite; }
+
+  @keyframes spinDisc { to { transform: rotate(360deg); } }
+
+  /* TOAST */
+  #toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--dark);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 1000;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 620px) {
+    .couple-wrap { grid-template-columns: 1fr auto 1fr; align-items: center; }
+    .event-grid { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: repeat(4, 1fr); }
+    .cover-names { font-size: 3.8rem; }
+  }
+</style>
+</head>
+<body class="locked">
+
+  <!-- COVER -->
+  <div id="cover">
+    <div class="cover-sub">Undangan Pernikahan</div>
+    <div class="cover-names">
+      Budi
+      <span class="cover-amp">&amp;</span>
+      Ani
+    </div>
+    <div class="cover-date">Sabtu, 12 Juni 2027</div>
+
+    <div class="cover-to">Kepada Yth. Bapak/Ibu/Saudara/i</div>
+    <div class="cover-guest" id="guestName">Tamu Undangan</div>
+
+    <button class="btn-open" id="openBtn">💌 Buka Undangan</button>
+  </div>
+
+  <button id="musicBtn" title="Musik">♪</button>
+
+  <audio id="bgm" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="arabic">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <p class="quote">
+      “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu
+      pasangan hidup dari jenismu sendiri, supaya kamu mendapat ketenangan dan
+      ketenteraman darinya.”
+    </p>
+    <div class="source">QS. Ar-Rum: 21</div>
+  </section>
+
+  <!-- MEMPELAI -->
+  <section class="reveal">
+    <div class="section-label">Kedua Mempelai</div>
+    <h2 class="section-title">Calon Suami &amp; Istri</h2>
+    <div class="divider"></div>
+
+    <div class="couple-wrap">
+      <div class="person">
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Budi">
+        </div>
+        <div class="person-role">Mempelai Pria</div>
+        <div class="person-name">Budi Santoso</div>
+        <div class="person-parents">
+          Putra dari Bapak Santoso &amp; Ibu Siti Aminah
+        </div>
+      </div>
+
+      <div class="and-symbol">&amp;</div>
+
+      <div class="person">
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" alt="Ani">
+        </div>
+        <div class="person-role">Mempelai Wanita</div>
+        <div class="person-name">Ani Lestari</div>
+        <div class="person-parents">
+          Putri dari Bapak Ahmad &amp; Ibu Dewi
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="reveal">
+    <div class="section-label">Menuju Hari Bahagia</div>
+    <h2 class="section-title">Hitung Mundur</h2>
+    <div class="divider"></div>
+
+    <div class="countdown-box">
+      <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div class="cd-label">Hari</div></div>
+      <div class="cd-item"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Jam</div></div>
+      <div class="cd-item"><div class="cd-num" id="cdMins">00</div><div class="cd-label">Menit</div></div>
+      <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">Detik</div></div>
+    </div>
+  </section>
+
+  <!-- ACARA -->
+  <section class="reveal">
+    <div class="section-label">Detail Acara</div>
+    <h2 class="section-title">Waktu &amp; Tempat</h2>
+    <div class="divider"></div>
+
+    <div class="event-grid">
+      <div class="event-card">
+        <div class="event-type">Akad Nikah</div>
+        <div class="event-date">Sabtu, 12 Juni 2027</div>
+        <div class="event-time">09.00 WIB — Selesai</div>
+        <div class="event-place">
+          Masjid Agung Al-Falah<br>
+          Jl. Contoh No. 123, Kota
+        </div>
+        <a class="btn-map" href="https://maps.google.com/?q=Masjid+Agung" target="_blank" rel="noopener">📍 Lihat Peta</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-type">Resepsi</div>
+        <div class="event-date">Sabtu, 12 Juni 2027</div>
+        <div class="event-time">11.00 WIB — 14.00 WIB</div>
+        <div class="event-place">
+          Gedung Serbaguna Melati<br>
+          Jl. Contoh No. 456, Kota
+        </div>
+        <a class="btn-map" href="https://maps.google.com/?q=Gedung+Serbaguna" target="_blank" rel="noopener">📍 Lihat Peta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVE STORY -->
+  <section class="reveal">
+    <div class="section-label">Cerita Kami</div>
+    <h2 class="section-title">Perjalanan Cinta</h2>
+    <div class="divider"></div>
+
+    <div class="story-list">
+      <div class="story-item">
+        <div class="story-date">2019</div>
+        <div class="story-title">Pertama Bertemu</div>
+        <div class="story-desc">Bertemu di sebuah acara kampus, tanpa sadar jadi awal dari segalanya.</div>
+      </div>
+      <div class="story-item">
+        <div class="story-date">2021</div>
+        <div class="story-title">Mulai Menjalin</div>
+        <div class="story-desc">Saling mengenal lebih dalam dan memutuskan untuk bersama.</div>
+      </div>
+      <div class="story-item">
+        <div class="story-date">2026</div>
+        <div class="story-title">Lamaran</div>
+        <div class="story-desc">Dengan restu keluarga, kami melangkah ke tahap yang lebih serius.</div>
+      </div>
+      <div class="story-item">
+        <div class="story-date">2027</div>
+        <div class="story-title">Menikah</div>
+        <div class="story-desc">Hari yang kami nantikan untuk mengikat janji suci seumur hidup.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section class="reveal">
+    <div class="section-label">Momen Kami</div>
+    <h2 class="section-title">Galeri Foto</h2>
+    <div class="divider"></div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Foto 1">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Foto 2">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Foto 3">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Foto 4">
+    </div>
+  </section>
+
+  <!-- AMPLOP DIGITAL -->
+  <section class="reveal">
+    <div class="section-label">Tanda Kasih</div>
+    <h2 class="section-title">Amplop Digital</h2>
+    <div class="divider"></div>
+
+    <div class="gift-box">
+      <p>
+        Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
+        Jika memberi adalah ungkapan tanda kasih, Anda dapat memberikannya melalui:
+      </p>
+
+      <div class="bank-card">
+        <div class="bank-name">Bank BCA</div>
+        <div class="bank-number">1234567890</div>
+        <div class="bank-owner">a.n. Budi Santoso</div>
+        <button class="btn-copy" onclick="copyText('1234567890')">Copy Nomor</button>
+      </div>
+
+      <div class="bank-card">
+        <div class="bank-name">Bank Mandiri</div>
+        <div class="bank-number">9876543210</div>
+        <div class="bank-owner">a.n. Ani Lestari</div>
+        <button class="btn-copy" onclick="copyText('9876543210')">Copy Nomor</button>
+      </div>
+    </div>
+  </section>
+
+    <!-- RSVP -->
+  <section class="reveal">
+    <div class="section-label">Konfirmasi Kehadiran</div>
+    <h2 class="section-title">RSVP &amp; Ucapan</h2>
+    <div class="divider"></div>
+
+    <form class="rsvp-form" id="rsvpForm">
+      <input type="text" id="rName" placeholder="Nama Anda" required>
+      <select id="rStatus" required>
+        <option value="">Pilih Kehadiran</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+        <option value="Masih Ragu">Masih Ragu</option>
+      </select>
+      <textarea id="rMsg" placeholder="Tulis ucapan & doa untuk mempelai..."></textarea>
+      <button type="submit" class="btn-submit">Kirim via WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-names">Budi &amp; Ani</div>
+    <p class="f-thanks">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
+      berkenan hadir dan memberikan doa restu.
+    </p>
+    <div>Terima Kasih 🤍</div>
+  </footer>
+
+  <div id="toast">Nomor berhasil disalin!</div>
+
+<script>
+  // 1. NAMA TAMU DARI URL
+  const params = new URLSearchParams(window.location.search);
+  const guest = params.get('to');
+  if (guest) {
+    document.getElementById('guestName').textContent = guest;
+  }
+
+  // 2. BUKA UNDANGAN + MUSIK
+  const cover = document.getElementById('cover');
+  const openBtn = document.getElementById('openBtn');
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicBtn');
+
+  openBtn.addEventListener('click', () => {
+    cover.classList.add('hide');
+    document.body.classList.remove('locked');
+
+    bgm.play().catch(() => {});
+    musicBtn.classList.add('show', 'spin');
+
+    setInterval(createPetal, 350);
+    for (let i = 0; i < 15; i++) setTimeout(createPetal, i * 150);
+  });
+
+  musicBtn.addEventListener('click', () => {
+    if (bgm.paused) {
+      bgm.play();
+      musicBtn.classList.add('spin');
+    } else {
+      bgm.pause();
+      musicBtn.classList.remove('spin');
+    }
+  });
+
+  // 3. KELOPAK BUNGA
+  const petals = ['🌸', '🌺', '🤍', '✨'];
+  function createPetal() {
+    const p = document.createElement('div');
+    p.classList.add('petal');
+    p.textContent = petals[Math.floor(Math.random() * petals.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+    p.style.animationDuration = (Math.random() * 6 + 7) + 's';
+    p.style.opacity = Math.random() * 0.5 + 0.4;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+
+  // 4. COUNTDOWN
+  const targetDate = new Date('2027-06-12T09:00:00+07:00').getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    let diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('cdDays').textContent = '00';
+      document.getElementById('cdHours').textContent = '00';
+      document.getElementById('cdMins').textContent = '00';
+      document.getElementById('cdSecs').textContent = '00';
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 5. REVEAL ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // 6. COPY REKENING
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  }
+
+  // 7. RSVP WA (GANTI NOMOR DI SINI)
+  const waNumber = '6281234567890';
+
+  document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rName').value.trim();
+    const status = document.getElementById('rStatus').value;
+    const msg = document.getElementById('rMsg').value.trim();
+
+    const text = `Halo, saya ${name}%0AStatus kehadiran: ${status}%0AUcapan: ${msg || '-'}`;
+    const url = `https://wa.me/${waNumber}?text=${text}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
